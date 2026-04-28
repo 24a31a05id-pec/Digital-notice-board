@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Faculty Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script>
+
+function addNotice(){
+
+let date=document.getElementById("date").value
+
+let notice=document.getElementById("notice").value
+
+let year=document.getElementById("year").value
+
+
+let data=JSON.parse(localStorage.getItem("notices")) || []
+
+
+data.push({date,notice,year})
+
+
+localStorage.setItem("notices",JSON.stringify(data))
+
+
+alert("Notice Added Successfully ✅")
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h1>Faculty Notice Upload (Year-wise / All Students)</h1>
+
+<center>
+
+<input type="date" id="date">
+
+<br><br>
+
+<input type="text" id="notice" placeholder="Enter Notice">
+
+<br><br>
+
+<select id="year">
+
+<option>All</option>
+
+<option>1st Year</option>
+
+<option>2nd Year</option>
+
+<option>3rd Year</option>
+
+<option>4th Year</option>
+
+</select>
+
+<br><br>
+
+<button onclick="addNotice()">Add Notice</button>
+
+<br><br>
+
+<button onclick="window.location.href='index.html'">Logout</button>
+
+</center>
+
+</body>
+
+</html>
+
+
+

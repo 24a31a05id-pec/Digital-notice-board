@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Student Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script>
+
+function showNotices(year){
+
+let data=JSON.parse(localStorage.getItem("notices")) || []
+
+let output=""
+
+
+for(let i=0;i<data.length;i++){
+
+if(data[i].year==year || data[i].year=="All"){
+
+output+="<tr><td>"+data[i].date+"</td><td>"+data[i].notice+"</td></tr>"
+
+}
+
+}
+
+
+document.getElementById("tableBody").innerHTML=output
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h1>Student Notice Board</h1>
+
+<center>
+
+<button onclick="showNotices('1st Year')">1st Year</button>
+
+<button onclick="showNotices('2nd Year')">2nd Year</button>
+
+<button onclick="showNotices('3rd Year')">3rd Year</button>
+
+<button onclick="showNotices('4th Year')">4th Year</button>
+
+<br><br>
+
+<button onclick="window.location.href='index.html'">Logout</button>
+
+</center>
+
+<table border="1">
+
+<tr>
+
+<th>Date</th>
+
+<th>Notice</th>
+
+</tr>
+
+<tbody id="tableBody">
+
+</tbody>
+
+</table>
+
+</body>
+
+</html>
+
+
+
